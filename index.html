@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог компьютерных игр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="logo">🎮 Game<span>Catalog</span></div>
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#catalog">Игры</a>
+            <a href="#top">Топ</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </div>
+</header>
+<div class="container">
+    <input type="radio" name="genre" id="all" checked>
+    <input type="radio" name="genre" id="action">
+    <input type="radio" name="genre" id="rpg">
+    <input type="radio" name="genre" id="strategy">
+    <input type="radio" name="genre" id="indie">
+    <div class="filter-buttons">
+        <label for="all">Все</label>
+        <label for="action">Экшен</label>
+        <label for="rpg"> RPG</label>
+        <label for="strategy"> Стратегии</label>
+        <label for="indie"> Инди</label>
+    </div>
+    <h2 id="catalog">🎮 Каталог игр</h2>
+    <div class="games-grid">
+        <div class="game-card" data-genre="action rpg">
+            <div class="game-img"><img src="1.webp" alt="Cyberpunk 2077"></div>
+            <div class="game-info">
+                <div class="game-title">Cyberpunk 2077</div>
+                <div class="game-genre">Жанр: Экшен, RPG</div>
+                <div class="game-year">Год: 2020</div>
+                <div class="game-platform">Платформа: PC, PS5, Xbox</div>
+                <div class="rating">⭐ 8.5 / 10</div>
+            </div>
+        </div>
+        <div class="game-card" data-genre="rpg">
+            <div class="game-img"><img src="2.webp" alt="The Witcher 3"></div>
+            <div class="game-info">
+                <div class="game-title">The Witcher 3: Wild Hunt</div>
+                <div class="game-genre">Жанр: RPG</div>
+                <div class="game-year">Год: 2015</div>
+                <div class="game-platform">Платформа: PC, PS4, Switch</div>
+                <div class="rating">⭐ 9.8 / 10</div>
+            </div>
+        </div>
+        <div class="game-card" data-genre="strategy">
+            <div class="game-img"><img src="3.webp" alt="Age of Empires IV"></div>
+            <div class="game-info">
+                <div class="game-title">Age of Empires IV</div>
+                <div class="game-genre">Жанр: Стратегия</div>
+                <div class="game-year">Год: 2021</div>
+                <div class="game-platform">Платформа: PC</div>
+                <div class="rating">⭐ 8.9 / 10</div>
+            </div>
+        </div>
+        <div class="game-card" data-genre="indie">
+            <div class="game-img"><img src="4.webp" alt="Hollow Knight"></div>
+            <div class="game-info">
+                <div class="game-title">Hollow Knight</div>
+                <div class="game-genre">Жанр: Инди, Метроидвания</div>
+                <div class="game-year">Год: 2017</div>
+                <div class="game-platform">Платформа: PC, PS4, Switch</div>
+                <div class="rating">⭐ 9.5 / 10</div>
+            </div>
+        </div>
+        <div class="game-card" data-genre="action">
+            <div class="game-img"><img src="5.webp" alt="Doom Eternal"></div>
+            <div class="game-info">
+                <div class="game-title">Doom Eternal</div>
+                <div class="game-genre">Жанр: Экшен</div>
+                <div class="game-year">Год: 2020</div>
+                <div class="game-platform">Платформа: PC, PS4, Xbox</div>
+                <div class="rating">⭐ 9.0 / 10</div>
+            </div>
+        </div>
+        <div class="game-card" data-genre="strategy">
+            <div class="game-img"><img src="7.webp" alt="Civilization VI"></div>
+            <div class="game-info">
+                <div class="game-title">Sid Meier's Civilization VI</div>
+                <div class="game-genre">Жанр: Пошаговая стратегия</div>
+                <div class="game-year">Год: 2016</div>
+                <div class="game-platform">Платформа: PC, PS4, Switch</div>
+                <div class="rating">⭐ 9.2 / 10</div>
+            </div>
+        </div>
+    </div>
+    <h2 id="top"> Топ-5 игр по рейтингу</h2>
+    <table class="game-table">
+        <thead><tr><th>Название</th><th>Жанр</th><th>Год</th><th>Рейтинг</th></tr></thead>
+        <tbody>
+            <tr><td>The Witcher 3</td><td>RPG</td><td>2015</td><td>9.8</td></tr>
+            <tr><td>Hollow Knight</td><td>Инди</td><td>2017</td><td>9.5</td></tr>
+            <tr><td>Civilization VI</td><td>Стратегия</td><td>2016</td><td>9.2</td></tr>
+            <tr><td>Doom Eternal</td><td>Экшен</td><td>2020</td><td>9.0</td></tr>
+            <tr><td>Cyberpunk 2077</td><td>Экшен/RPG</td><td>2020</td><td>8.5</td></tr>
+        </tbody>
+    </table>
+    <h2 id="contact">📩 Предложить игру</h2>
+    <div class="contact-form">
+        <form action="#" method="post">
+            <div class="form-group"><label>Ваше имя</label><input type="text" placeholder="Например: Дмитрий" required></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="dima@example.ru" required></div>
+            <div class="form-group"><label>Название игры / комментарий</label><textarea rows="3" placeholder="Напишите..."></textarea></div>
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+</div>
+<footer><p>© 2026 Каталог компьютерных игр | Учебный проект (HTML + CSS) | Хостинг версия</p></footer>
+</body>
+</html>

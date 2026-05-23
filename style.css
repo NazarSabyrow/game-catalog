@@ -1,0 +1,254 @@
+/* ---------- ПЕРЕМЕННЫЕ И ОБНУЛЕНИЕ ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0e0e12;
+    --card-bg: #1e1e2a;
+    --primary: #7c3aed;
+    --primary-light: #a78bfa;
+    --text-light: #eee;
+    --text-muted: #bbb;
+    --border: #2d2d3a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ---------- ШАПКА ---------- */
+header {
+    background: #1a1a24;
+    padding: 20px 0;
+    border-bottom: 3px solid var(--primary);
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav {
+    text-align: center;
+    margin-top: 15px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 5px 10px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary-light);
+    border-bottom: 2px solid var(--primary-light);
+}
+
+/* ---------- ЗАГОЛОВКИ ---------- */
+h2 {
+    margin: 30px 0 20px;
+    padding-left: 10px;
+    border-left: 5px solid var(--primary);
+}
+
+/* ---------- ФИЛЬТР ---------- */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.filter-buttons label {
+    background: #252532;
+    padding: 8px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.filter-buttons label:hover {
+    background: #3d3d52;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+/* ---------- СЕТКА КАРТОЧЕК ---------- */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.game-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+}
+
+/* ---------- ИЗОБРАЖЕНИЯ ---------- */
+.game-img {
+    height: 160px;
+    overflow: hidden;
+    background: #2d2d3a;
+}
+
+.game-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.game-card:hover .game-img img {
+    transform: scale(1.05);
+}
+
+.game-info {
+    padding: 18px;
+}
+
+.game-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.game-genre, .game-year, .game-platform {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 5px 0;
+}
+
+.rating {
+    color: #f5b042;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+/* ---------- CSS-ФИЛЬТРАЦИЯ (БЕЗ JS) ---------- */
+#all:checked ~ .games-grid .game-card { display: block; }
+#action:checked ~ .games-grid .game-card:not([data-genre~="action"]) { display: none; }
+#rpg:checked ~ .games-grid .game-card:not([data-genre~="rpg"]) { display: none; }
+#strategy:checked ~ .games-grid .game-card:not([data-genre~="strategy"]) { display: none; }
+#indie:checked ~ .games-grid .game-card:not([data-genre~="indie"]) { display: none; }
+
+/* ---------- ТАБЛИЦА ---------- */
+.game-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.game-table th, .game-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.game-table th {
+    background: #2a2a36;
+    color: var(--primary-light);
+}
+
+/* ---------- ФОРМА ---------- */
+.contact-form {
+    background: #1a1a24;
+    padding: 25px;
+    border-radius: 24px;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #0e0e12;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--primary-light);
+}
+
+/* ---------- ПОДВАЛ ---------- */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    color: #aaa;
+}
+
+/* ---------- АДАПТИВНОСТЬ (МОБИЛЬНЫЕ) ---------- */
+@media (max-width: 700px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+    .filter-buttons label {
+        padding: 6px 15px;
+        font-size: 14px;
+    }
+}
